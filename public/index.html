@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Minhas Tarefas</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<script src="vendor/chart.umd.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">✓</span>
+    <h1>Tarefas do Dia</h1>
+  </div>
+  <div class="range">
+    <button class="rng active" data-range="day">Dia</button>
+    <button class="rng" data-range="week">Semana</button>
+    <button class="rng" data-range="month">Mês</button>
+    <button class="rng" data-range="year">Ano</button>
+  </div>
+</header>
+
+<main>
+  <!-- Dashboard -->
+  <section class="card dashboard">
+    <h2>Dashboard</h2>
+    <div class="kpis">
+      <div class="kpi"><span class="val" id="kpi-total">0</span><span class="lbl">Total</span></div>
+      <div class="kpi"><span class="val" id="kpi-done">0</span><span class="lbl">Concluídas</span></div>
+      <div class="kpi"><span class="val" id="kpi-pend">0</span><span class="lbl">Pendentes</span></div>
+      <div class="kpi"><span class="val" id="kpi-rate">0%</span><span class="lbl">Taxa</span></div>
+    </div>
+    <div class="charts">
+      <div class="chart-box"><canvas id="chart-bar"></canvas></div>
+      <div class="chart-box"><canvas id="chart-donut"></canvas></div>
+    </div>
+  </section>
+
+  <!-- Add task -->
+  <section class="card add">
+    <h2>Nova Tarefa</h2>
+    <div class="form">
+      <input id="t-title" type="text" placeholder="Título da tarefa" />
+      <input id="t-desc" type="text" placeholder="Descrição (opcional)" />
+      <div class="row">
+        <select id="t-cat">
+          <option value="Trabalho">Trabalho</option>
+          <option value="Pessoal">Pessoal</option>
+          <option value="Saúde">Saúde</option>
+          <option value="Estudos">Estudos</option>
+          <option value="Casa">Casa</option>
+        </select>
+        <select id="t-goal"><option value="">Sem meta</option></select>
+        <input id="t-date" type="date" />
+        <button id="btn-add" class="primary">Adicionar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sequential list -->
+  <section class="card list">
+    <div class="list-head">
+      <h2>Lista Sequencial (Passo a Passo)</h2>
+      <div class="filters">
+        <select id="f-cat"><option value="all">Todas categorias</option><option value="Trabalho">Trabalho</option><option value="Pessoal">Pessoal</option><option value="Saúde">Saúde</option><option value="Estudos">Estudos</option><option value="Casa">Casa</option></select>
+        <select id="f-status"><option value="all">Todos</option><option value="pend">Pendentes</option><option value="done">Concluídos</option></select>
+      </div>
+    </div>
+    <ul id="task-list" class="task-list"></ul>
+    <div id="empty" class="empty">Nenhuma tarefa neste período.</div>
+  </section>
+</main>
+
+<!-- Goals view -->
+<section class="card goals hidden" id="goals-view">
+  <h2>Metas (Curto / Médio / Longo Prazo)</h2>
+  <div class="form">
+    <input id="g-title" type="text" placeholder="Título da meta" />
+    <div class="row">
+      <select id="g-horizon">
+        <option value="curto">Curto prazo (até 30 dias)</option>
+        <option value="medio">Médio prazo (1-6 meses)</option>
+        <option value="longo">Longo prazo (6+ meses)</option>
+      </select>
+      <input id="g-target" type="number" min="1" placeholder="Meta de tarefas" />
+      <input id="g-date" type="date" />
+      <button id="btn-goal" class="primary">Adicionar Meta</button>
+    </div>
+  </div>
+  <div class="goals-grid" id="goals-list"></div>
+  <div class="chart-box big" style="margin-top:14px"><canvas id="chart-goals"></canvas></div>
+</section>
+
+<!-- Metrics view -->
+<section class="card metrics hidden" id="metrics-view">
+  <h2>Métricas por Período</h2>
+  <div class="metrics-grid">
+    <div class="mbox"><span class="mval" id="m-day">0</span><span class="mlbl">Hoje</span></div>
+    <div class="mbox"><span class="mval" id="m-week">0</span><span class="mlbl">Semana</span></div>
+    <div class="mbox"><span class="mval" id="m-month">0</span><span class="mlbl">Mês</span></div>
+    <div class="mbox"><span class="mval" id="m-year">0</span><span class="mlbl">Ano</span></div>
+  </div>
+  <div class="chart-box big"><canvas id="chart-line"></canvas></div>
+  <div class="chart-box big"><canvas id="chart-cat"></canvas></div>
+</section>
+
+<nav class="bottom">
+  <button class="nav active" data-view="dashboard">📊 <span>Dashboard</span></button>
+  <button class="nav" data-view="list">📋 <span>Tarefas</span></button>
+  <button class="nav" data-view="goals">🎯 <span>Metas</span></button>
+  <button class="nav" data-view="metrics">📈 <span>Métricas</span></button>
+  <button class="nav" id="btn-export">📄 <span>PDF</span></button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>

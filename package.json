@@ -1,0 +1,23 @@
+{
+  "name": "app-tarefas",
+  "version": "1.0.0",
+  "description": "App de tarefas do dia a dia com dashboard, graficos, lista sequencial passo a passo e metricas por dia, semana, mes e ano",
+  "scripts": {
+    "start": "python -m http.server 3000 --directory public",
+    "dev": "python -m http.server 3000 --directory public"
+  },
+  "main": "server.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "vite": "^5.4.21",
+    "vue": "^3.5.46"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^8.6.3"
+  }
+}
